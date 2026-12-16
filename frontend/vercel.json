@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://foodresq-backend.onrender.com/api/:path*"
+      "destination": "https://foodresq-backend-ql9q.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
