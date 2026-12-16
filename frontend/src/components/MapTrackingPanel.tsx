@@ -524,22 +524,33 @@ export function MapTrackingPanel() {
     setRefreshingMap(true);
     try {
       setSearchQuery('');
+      setSearchedPin(null);
+      setSourceInput('');
+      setDestInput('');
+      setCustomRoute(null);
+      setDetectedGps(null);
       setError('');
+      setGpsCardError('');
       setGpsStatus('');
       setSelectedTxId('');
+      setTransactions([]);
+      setDonations([]);
+      setRequests([]);
       try {
         for (const store of [window.sessionStorage, window.localStorage]) {
           Object.keys(store)
-            .filter((k) => k.toLowerCase().includes('map') || k.toLowerCase().includes('route') || k.toLowerCase().includes('gps'))
+            .filter((k) => k.toLowerCase().includes('map') || k.toLowerCase().includes('route') || k.toLowerCase().includes('gps') || k.startsWith('frq_map_'))
             .forEach((k) => store.removeItem(k));
         }
       } catch {}
+      if (layerGroupRef.current) {
+        layerGroupRef.current.clearLayers();
+      }
       if (mapRef.current) {
         mapRef.current.invalidateSize();
-        mapRef.current.setView([12.9716, 77.5946], 12);
+        mapRef.current.setView([13.2172, 79.1003], 12);
       }
-      await loadMapData();
-      setGpsStatus('Map view, routes, and live rescue markers refreshed.');
+      setGpsStatus('Map cleared and reset to default view.');
     } finally {
       setRefreshingMap(false);
     }
