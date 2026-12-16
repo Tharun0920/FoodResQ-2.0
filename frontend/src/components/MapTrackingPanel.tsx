@@ -556,6 +556,33 @@ export function MapTrackingPanel() {
     }
   };
 
+
+  // Automatically pan & zoom the map to fit the selected or active allocated transaction route
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const targetList = selectedTxId
+      ? transactions.filter((t) => t.id === selectedTxId)
+      : transactions.filter((t) => ['allocated', 'scheduled', 'in_transit'].includes(String(t.status || '').toLowerCase()));
+
+    const points: [number, number][] = [];
+    for (const tx of targetList) {
+      const pLat = Number(tx.pickup_latitude ?? tx.donor_latitude);
+      const pLng = Number(tx.pickup_longitude ?? tx.donor_longitude);
+      const dLat = Number(tx.dropoff_latitude ?? tx.recipient_latitude);
+      const dLng = Number(tx.dropoff_longitude ?? tx.recipient_longitude);
+      if (Number.isFinite(pLat) && Number.isFinite(pLng) && pLat !== 0) points.push([pLat, pLng]);
+      if (Number.isFinite(dLat) && Number.isFinite(dLng) && dLat !== 0) points.push([dLat, dLng]);
+    }
+
+    if (points.length === 1) {
+      map.setView(points[0], 13);
+    } else if (points.length >= 2) {
+      map.fitBounds(points, { padding: [56, 56], maxZoom: 14 });
+    }
+  }, [selectedTxId, transactions]);
+
   const selectedTx = transactions.find((t) => t.id === selectedTxId);
   const canSendGps = user?.role === 'admin' || user?.role === 'manager' || user?.role === 'donor';
 

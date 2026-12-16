@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from backend.ai_assistant import answer_assistant_query
+from backend.geocoding_service import resolve_location_coords
 from backend.db import (
     DEFAULT_MANAGER_PERMISSIONS,
     Database,
@@ -297,8 +298,10 @@ class FoodResQServices:
         location = sanitize_text(body.get("location"), 200)
         organization_name = sanitize_text(body.get("organization_name"), 160)
         phone = sanitize_text(body.get("phone") or body.get("contact_details") or "", 40)
-        lat = float(body.get("latitude") if body.get("latitude") is not None else 12.9716)
-        lng = float(body.get("longitude") if body.get("longitude") is not None else 77.5946)
+        if body.get("latitude") is not None and body.get("longitude") is not None and abs(float(body["latitude"]) - 12.9716) > 0.02:
+            lat, lng = float(body["latitude"]), float(body["longitude"])
+        else:
+            lat, lng = resolve_location_coords(location, 13.2172, 79.1003)
 
         if provider != "email":
             if not full_name:
@@ -994,8 +997,14 @@ class FoodResQServices:
         if exp_dt <= datetime.now(timezone.utc):
             raise ServiceError(400, "Cannot submit already-expired food for redistribution.")
 
-        lat = float(body.get("latitude") if body.get("latitude") is not None else (user.get("latitude") or 12.9716))
-        lng = float(body.get("longitude") if body.get("longitude") is not None else (user.get("longitude") or 77.5946))
+        landmark = sanitize_text(body.get("landmark") or "", 160)
+        geo_query = f"{landmark}, {pickup_location}".strip(", ") if landmark else pickup_location
+        if geo_query and geo_query != (user.get("location_name") or ""):
+            lat, lng = resolve_location_coords(geo_query, float(user.get("latitude") or 13.2172), float(user.get("longitude") or 79.1003))
+        elif body.get("latitude") is not None and body.get("longitude") is not None:
+            lat, lng = float(body["latitude"]), float(body["longitude"])
+        else:
+            lat, lng = resolve_location_coords(geo_query, 13.2172, 79.1003)
         now = utc_now_iso()
 
         with self.db.transaction() as conn:
@@ -1257,25 +1266,15 @@ class FoodResQServices:
         category_id = sanitize_text(body.get("category_id"), 60)
         unit = sanitize_text(body.get("unit"), 20).lower()
         urgency = sanitize_text(body.get("urgency") or "medium", 20).lower()
-        delivery_loc = sanitize_text(body.get("delivery_location") or user.get("location_name") or "", 200)
-        notes = sanitize_text(body.get("additional_info") or "", 500)
-        req_by = sanitize_text(body.get("required_by") or _future_iso(hours=12), 40)
-
-        if not food_name:
-            raise ServiceError(400, "Food name or description is required.")
-        if unit not in ("plates", "kilograms", "pieces"):
-            raise ServiceError(400, "Unit must be plates, kilograms, or pieces.")
-        if urgency not in ("low", "medium", "high", "critical"):
-            raise ServiceError(400, "Urgency must be low, medium, high, or critical.")
-        try:
-            qty = round(float(body.get("required_quantity")), 2)
-        except (TypeError, ValueError):
-            raise ServiceError(400, "Required quantity must be a positive number.")
-        if qty <= 0 or qty > 50000:
-            raise ServiceError(400, "Required quantity must be between 0.1 and 50,000.")
-
-        lat = float(body.get("latitude") if body.get("latitude") is not None else (user.get("latitude") or 12.9716))
-        lng = float(body.get("longitude") if body.get("longitude") is not None else (user.get("longitude") or 77.5946))
+        delivery_loc = sanitize_text(body.get("delivery_location") or body.get("location") or user.get("location_name") or "", 200)
+        landmark = sanitize_text(body.get("landmark") or "", 160)
+        geo_query = f"{landmark}, {delivery_loc}".strip(", ") if landmark else delivery_loc
+        if geo_query and geo_query != (user.get("location_name") or ""):
+            lat, lng = resolve_location_coords(geo_query, float(user.get("latitude") or 13.2172), float(user.get("longitude") or 79.1003))
+        elif body.get("latitude") is not None and body.get("longitude") is not None:
+            lat, lng = float(body["latitude"]), float(body["longitude"])
+        else:
+            lat, lng = resolve_location_coords(geo_query, 13.2172, 79.1003)
         priority_map = {"low": 0.35, "medium": 0.60, "high": 0.85, "critical": 1.0}
         now = utc_now_iso()
 

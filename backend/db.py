@@ -126,8 +126,8 @@ CREATE TABLE IF NOT EXISTS donor_profiles (
     organization_name TEXT NOT NULL,
     organization_id TEXT REFERENCES organizations(id),
     location TEXT NOT NULL,
-    latitude REAL NOT NULL DEFAULT 12.9716,
-    longitude REAL NOT NULL DEFAULT 77.5946,
+    latitude REAL NOT NULL DEFAULT 13.2172,
+    longitude REAL NOT NULL DEFAULT 79.1003,
     contact_details TEXT DEFAULT '',
     verified INTEGER NOT NULL DEFAULT 0
 );
@@ -138,8 +138,8 @@ CREATE TABLE IF NOT EXISTS recipient_profiles (
     organization_name TEXT NOT NULL,
     organization_id TEXT REFERENCES organizations(id),
     location TEXT NOT NULL,
-    latitude REAL NOT NULL DEFAULT 12.9716,
-    longitude REAL NOT NULL DEFAULT 77.5946,
+    latitude REAL NOT NULL DEFAULT 13.2172,
+    longitude REAL NOT NULL DEFAULT 79.1003,
     contact_details TEXT DEFAULT '',
     beneficiary_count INTEGER NOT NULL DEFAULT 50 CHECK (beneficiary_count >= 1),
     daily_capacity REAL NOT NULL DEFAULT 200.0 CHECK (daily_capacity > 0),
