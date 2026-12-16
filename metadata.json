@@ -1,0 +1,6 @@
+{
+  "name": "FoodResQ 2.0",
+  "description": "FoodResQ 2.0: An Explainable AI-Driven Food Redistribution and Demand Forecasting System Using Hybrid Quantum-Classical Optimization",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

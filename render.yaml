@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: foodresq-backend
+    runtime: python
+    buildCommand: pip install -r backend/requirements-render.txt
+    startCommand: python3 backend/main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PYTHON_BACKEND_HOST
+        value: 0.0.0.0

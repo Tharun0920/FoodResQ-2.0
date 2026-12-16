@@ -1,0 +1,78 @@
+foodresq-2.0/
+|-- .env
+|-- .env.example
+|-- .gitignore
+|-- .vscode/
+|   `-- settings.json
+|-- README.md
+|-- app.db
+|-- foodresq.db
+|-- metadata.json
+|-- package.json
+|-- package-lock.json
+|-- vercel.json
+|-- backend/
+|   |-- __init__.py
+|   |-- ai_assistant.py
+|   |-- db.py
+|   |-- email_service.py
+|   |-- fastapi_app.py
+|   |-- geocoding_service.py
+|   |-- main.py
+|   |-- ml_engine.py
+|   |-- quantum_engine.py
+|   |-- requirements.txt
+|   |-- routing.py
+|   |-- routing_service.py
+|   |-- security.py
+|   |-- services.py
+|   |-- data/
+|   |   `-- foodresq.db
+|   `-- tests/
+|       `-- test_foodresq.py
+|-- certs/
+|   |-- localhost-key.pem
+|   `-- localhost.pem
+|-- frontend/
+|   |-- index.html
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- server.ts
+|   |-- tsconfig.json
+|   |-- vite.config.ts
+|   |-- public/
+|   |   `-- logo.png
+|   `-- src/
+|       |-- App.tsx
+|       |-- index.css
+|       |-- main.tsx
+|       |-- assets/
+|       |   `-- images/
+|       |       |-- food_safety_verification_1796807427317.jpg
+|       |       |-- hero_food_redistribution_1796807426175.jpg
+|       |       `-- quantum_routing_network_1796807427510.jpg
+|       |-- components/
+|       |   |-- AdminManagementPanels.tsx
+|       |   |-- AiVoiceAssistantPanel.tsx
+|       |   |-- DashboardLayout.tsx
+|       |   |-- DynamicGreeting.tsx
+|       |   |-- FoodOperationsViews.tsx
+|       |   |-- ForecastingXaiPanel.tsx
+|       |   |-- MapTrackingPanel.tsx
+|       |   |-- QuantumLabPanel.tsx
+|       |   |-- ReportsFeedbackProfilePanels.tsx
+|       |   `-- TransactionsVerificationPanel.tsx
+|       |-- context/
+|       |   `-- AuthContext.tsx
+|       |-- i18n/
+|       |   `-- index.ts
+|       |-- lib/
+|       |   `-- api.ts
+|       `-- pages/
+|           |-- AuthPages.tsx
+|           |-- LandingPage.tsx
+|           `-- RoleDashboards.tsx
+`-- supabase/
+    |-- rls_policies.sql
+    `-- migrations/
+        `-- 001_initial_schema.sql

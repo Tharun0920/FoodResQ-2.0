@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@types/dom-speech-recognition": "^0.0.12"
+  },
+  "dependencies": {
+    "typescript": "^7.0.2"
+  }
+}
